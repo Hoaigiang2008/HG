@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HG SHOP - Đỉnh Cao Game Thủ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #ff4757;
+            --secondary-color: #2f3542;
+            --accent-color: #ffa502;
+            --success-color: #2ed573;
+            --dark-bg: #1e222b;
+            --card-bg: #2f3542;
+            --text-color: #ffffff;
+            --text-muted: #a4b0be;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+
+        /* Responsive Utilities */
+        .container {
+            width: 100%;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: #11141a;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-profile-btn {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* SIDEBAR MENU */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100%;
+            background-color: #11141a;
+            z-index: 2000;
+            transition: 0.3s ease;
+            padding: 20px;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .sidebar-menu list {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-menu li:hover, .sidebar-menu li.active {
+            background-color: var(--primary-color);
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        /* BANNER HG */
+        .banner-hg {
+            width: 100%;
+            background: linear-gradient(135deg, #ff4757 0%, #6c5ce7 100%);
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .banner-hg h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+            50% { text-shadow: 0 0 25px rgba(255,255,255,0.9); }
+            100% { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+        }
+
+        /* AUTH FORMS (MINIMALIST) */
+        .auth-container {
+            max-width: 400px;
+            margin: 80px auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .auth-tab.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #1e222b;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* APP PANELS / PAGES */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* ACC GRID SHOP */
+        .shop-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--primary-color);
+        }
+
+        .acc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .acc-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .acc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .acc-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 10px;
+            border-radius: 4px;
+        }
+
+        .acc-info {
+            padding: 15px;
+        }
+
+        .acc-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .acc-details {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .acc-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* RECHARGE & UTILITIES BUTTONS */
+        .recharge-box {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* ADMIN DASHBOARD */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        @media(min-width: 992px) {
+            .admin-grid { grid-template-columns: 1fr 2fr; }
+        }
+
+        .admin-card {
+            background: #191d24;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        th { background-color: rgba(255,255,255,0.05); }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-admin { background: #e74c3c; }
+        .badge-manager { background: #3498db; }
+        .badge-user { background: #2ecc71; }
+
+        .search-bar {
+            width: 100%;
+            padding: 10px;
+            background: #11141a;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="logo">HG MENU</span>
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active" onclick="switchPage('home')"><i class="fas fa-home"></i> Trang Chủ Shop</li>
+            <li onclick="switchPage('recharge')"><i class="fas fa-wallet"></i> Nạp Tiền Hệ Thống</li>
+            <li onclick="switchPage('ref')"><i class="fas fa-users"></i> Giới Thiệu Nhận 3%</li>
+            <li onclick="switchPage('shortlink')"><i class="fas fa-link"></i> Vượt Link Kiếm Tiền</li>
+            <li onclick="switchPage('profile')"><i class="fas fa-user-circle"></i> Lịch Sử Mua & Profile</li>
+            <li id="menu-admin" style="display:none;" onclick="switchPage('admin')"><i class="fas fa-user-shield"></i> Bảng Quản Trị Admin</li>
+            <li id="menu-manager" style="display:none;" onclick="switchPage('manager')"><i class="fas fa-tasks"></i> Quản Lý Gian Hàng</li>
+            <li onclick="logout()"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</li>
+        </ul>
+    </div>
+
+    <header>
+        <div class="nav-left">
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+            <span class="logo" onclick="switchPage('home')" style="cursor:pointer;">HG SHOP</span>
+        </div>
+        <div class="nav-right" id="headerAuthNav">
+            </div>
+    </header>
+
+    <div id="authPage" class="container" style="display: block;">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Đăng Nhập</div>
+                <div class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Đăng Ký</div>
+            </div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Tài khoản</label>
+                    <input type="text" id="loginUser" required placeholder="Nhập tài khoản...">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="loginPass" required placeholder="Nhập mật khẩu...">
+                </div>
+                <button type="submit" class="btn-submit">Đăng Nhập</button>
+            </form>
+
+            <form id="registerForm" onsubmit="handleRegister(event)" style="display: none;">
+                <div class="form-group">
+                    <label>Tài khoản mới</label>
+                    <input type="text" id="regUser" required placeholder="Tối thiểu 4 ký tự...">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="regPass" required placeholder="Mật khẩu bảo mật...">
+                </div>
+                <div class="form-group">
+                    <label>Mã giới thiệu (Nếu có)</label>
+                    <input type="text" id="regRef" placeholder="Nhập tên người giới thiệu...">
+                </div>
+                <button type="submit" class="btn-submit" style="background-color: var(--success-color);">Tạo Tài Khoản</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="mainApp" class="container" style="display: none;">
+        
+        <div class="banner-hg">
+            <h1>🔥 HG SHOP GAME & HACK AUTOMATION 🔥</h1>
+            <p>Hệ thống cung cấp acc Free Fire, Liên Quân Auto và Mod Hack đỉnh cao uy tín bậc nhất</p>
+        </div>
+
+        <div id="page-home" class="page-section active">
+            <input type="text" class="search-bar" id="searchShopInput" oninput="renderShop()" placeholder="🔍 Tìm kiếm mã số Acc hoặc tên vật phẩm mong muốn...">
+            
+            <div class="shop-filter">
+                <button class="filter-btn active" onclick="filterShop('all', this)">Tất cả sản phẩm</button>
+                <button class="filter-btn" onclick="filterShop('liquan', this)">Liên Quân Mobile</button>
+                <button class="filter-btn" onclick="filterShop('freefire', this)">Garena Free Fire</button>
+                <button class="filter-btn" onclick="filterShop('hack', this)">Kho Phần Mềm Hack</button>
+            </div>
+
+            <h3 style="margin-bottom: 15px;"><i class="fas fa-shopping-cart"></i> DANH SÁCH GIAN HÀNG ĐANG BÁN</h3>
+            <div class="acc-grid" id="shopGrid">
+                </div>
+        </div>
+
+        <div id="page-recharge" class="page-section">
+            <div class="admin-grid">
+                <div class="recharge-box">
+                    <h3><i class="fa-solid fa-credit-card"></i> Nạp Thẻ Cào Trực Tuyến (Doithecao247)</h3>
+                    <form style="margin-top:15px;" onsubmit="handleCardRecharge(event)">
+                        <div class="form-group">
+                            <label>Loại Thẻ</label>
+                            <select id="cardType">
+                                <option value="VIETTEL">Viettel</option>
+                                <option value="VINAPHONE">Vinaphone</option>
+                                <option value="MOBIFONE">Mobifone</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mệnh Giá</label>
+                            <select id="cardAmount">
+                                <option value="10000">10,000đ</option>
+                                <option value="20000">20,000đ</option>
+                                <option value="50000">50,000đ</option>
+                                <option value="100000">100,000đ</option>
+                                <option value="200000">200,000đ</option>
+                                <option value="500000">50,000đ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mã Thẻ (Pin)</label>
+                            <input type="text" id="cardPin" required placeholder="Nhập mã pin thẻ cào...">
+                        </div>
+                        <div class="form-group">
+                            <label>Số Serial</label>
+                            <input type="text" id="cardSeri" required placeholder="Nhập số seri thẻ cào...">
+                        </div>
+                        <button type="submit" class="btn-submit">Nạp Thẻ Ngay</button>
+                    </form>
+                </div>
+                <div class="recharge-box">
+                    <h3><i class="fa-solid fa-building-columns"></i> Chuyển Khoản Ngân Hàng Tự Động</h3>
+                    <div style="text-align: center; margin-top:20px; background:#11141a; padding: 20px; border-radius:10px;">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=STB-HGSHOP-0388888888" alt="QR Code Bank" style="border: 4px solid white; border-radius: 8px;">
+                        <h4 style="margin-top:15px; color:var(--accent-color);">NGÂN HÀNG MBBANK (QUÂN ĐỘI)</h4>
+                        <p style="font-size:14px; margin-top:5px;">Số TK: <b>0388888888</b></p>
+                        <p style="font-size:14px;">Chủ TK: <b>LY HOAI GIANG</b></p>
+                        <p style="font-size:13px; color: var(--text-muted); background: rgba(255,71,87,0.1); padding:5px; margin-top:10px; border-radius:4px;">
+                            Nội dung chuyển khoản chuẩn: <b style="color:white;" id="bankContent">HG naptien...</b>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-ref" class="page-section">
+            <div class="recharge-box">
+                <h2><i class="fa-solid fa-gift"></i> Chương Trình Giới Thiệu Bạn Bè</h2>
+                <p style="margin: 10px 0; color:var(--text-muted);">Chia sẻ mã giới thiệu của bạn cho người khác nhập khi đăng ký tài khoản. Bạn sẽ nhận ngay <b>3% hoa hồng</b> dựa trên tổng số tiền họ nạp vào hệ thống.</p>
+                <div style="background:#11141a; padding: 15px; border-radius: 8px; font-size:18px; margin-top: 15px;">
+                    Mã giới thiệu cá nhân của bạn là: <b style="color: var(--primary-color);" id="myRefCode">Chưa có</b>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-shortlink" class="page-section">
+            <div class="recharge-box">
+                <h2><i class="fa-solid fa-money-bill-trend-up"></i> Vượt Link Rút Gọn Kiếm Tiền Thưởng</h2>
+                <p style="color:var(--text-muted); margin-bottom:20px;">Thực hiện click vượt link do Admin cung cấp dưới đây để nhận tiền thưởng trực tiếp vào tài khoản.</p>
+                
+                <div id="userShortlinkList">
+                    </div>
+            </div>
+        </div>
+
+        <div id="page-profile" class="page-section">
+            <div class="recharge-box">
+                <h2><i class="fa-solid fa-address-card"></i> Hồ Sơ Cá Nhân</h2>
+                <div style="margin-top: 15px;" id="profileDetailBox">
+                    </div>
+            </div>
+            <div class="recharge-box">
+                <h3><i class="fa-solid fa-box-open"></i> Kho Tài Khoản Game Đã Mua</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã Số</th>
+                                <th>Loại Game</th>
+                                <th>Chi Tiết Tài Khoản / Mật Khẩu (Chỉ bạn thấy)</th>
+                                <th>Giá Mua</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userHistoryAcc">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-admin" class="page-section">
+            <h2><i class="fa-solid fa-shield-halved"></i> Hệ thống Tổng quản trị tối cao (Admin)</h2>
+            <hr style="border: 1px solid rgba(255,255,255,0.1); margin:15px 0;">
+            
+            <div class="admin-grid">
+                <div>
+                    <div class="admin-card">
+                        <h3>Quản Lý Thành Viên & Phân Quyền</h3>
+                        <div style="overflow-x:auto; margin-top:10px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Số Dư</th>
+                                        <th>Quyền</th>
+                                        <th>Hành Động</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminUserTable">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <h3>Tạo Link Vượt Kiếm Tiền</h3>
+                        <form onsubmit="handleCreateLink(event)" style="margin-top:10px;">
+                            <div class="form-group">
+                                <label>Tiêu đề link nhiệm vụ</label>
+                                <input type="text" id="linkTitle" required placeholder="Ví dụ: Vượt link nhận 5kđ">
+                            </div>
+                            <div class="form-group">
+                                <label>URL Đích (Link đã rút gọn)</label>
+                                <input type="url" id="linkUrl" required placeholder="https://...">
+                            </div>
+                            <div class="form-group">
+                                <label>Mã Key Xác Nhận (Chỉ admin biết)</label>
+                                <input type="text" id="linkKey" required placeholder="Nhập mã key hoàn tất...">
+                            </div>
+                            <div class="form-group">
+                                <label>Số tiền thưởng cho User (đ)</label>
+                                <input type="number" id="linkReward" required placeholder="5000">
+                            </div>
+                            <button type="submit" class="btn-submit">Phát Hành Link</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="admin-card">
+                        <h3>Đăng Sản Phẩm Mới Lên Shop (Acc / Bản Hack)</h3>
+                        <form onsubmit="handleCreateProduct(event)" style="margin-top:10px;">
+                            <div class="form-group">
+                                <label>Loại Danh Mục</label>
+                                <select id="prodCategory" onchange="handleCategoryChange()">
+                                    <option value="liquan">Liên Quân Mobile</option>
+                                    <option value="freefire">Garena Free Fire</option>
+                                    <option value="hack">Phần mềm Hack / Mod</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="subTypeContainer">
+                                <label>Phân Loại Gian Acc</label>
+                                <select id="prodSubType">
+                                    <option value="Random">Acc Random Giá Rẻ</option>
+                                    <option value="9k">Gian Hàng Acc 9K</option>
+                                    <option value="20k">Gian Hàng Acc 20K</option>
+                                    <option value="50k">Gian Hàng Acc 50K</option>
+                                    <option value="100k">Gian Hàng Acc 100K</option>
+                                    <option value="200k">Gian Hàng Acc Trên 200K</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Tiêu Đề / Tên Sản Phẩm hiển thị</label>
+                                <input type="text" id="prodTitle" required placeholder="Ví dụ: Acc Có Flo Lôi Thần Siêu Khét">
+                            </div>
+                            <div class="form-group">
+                                <label>Thông Tin Mô Tả Công Khai</label>
+                                <input type="text" id="prodDesc" required placeholder="Trạng thái rank, trang phục, tỉ lệ thắng...">
+                            </div>
+                            <div class="form-group" id="accountDataGroup">
+                                <label>Tài khoản | Mật khẩu bí mật (Cách nhau bằng dấu gạch đứng | )</label>
+                                <input type="text" id="prodCredentials" placeholder="tk_game_vip|matkhau123">
+                            </div>
+                            <div class="form-group">
+                                <label>Giá bán (VNĐ)</label>
+                                <input type="number" id="prodPrice" required placeholder="Nhập giá...">
+                            </div>
+                            <button type="submit" class="btn-submit" style="background:var(--accent-color)">Đăng Bán Ngay</button>
+                        </form>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>Quản Lý Kho Hàng Toàn Diện (Gồm cả Acc Đã Bán)</h3>
+                        <input type="text" class="search-bar" id="searchAdminStock" oninput="renderAdminStock()" placeholder="🔍 Admin tìm kiếm tất cả mã, tên acc hoặc acc đã bị mua...">
+                        <div style="overflow-x:auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Mã</th>
+                                        <th>Loại</th>
+                                        <th>Tiêu đề</th>
+                                        <th>Thông tin bí mật</th>
+                                        <th>Người Đăng</th>
+                                        <th>Trạng Thái</th>
+                                        <th>Hành Động</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminStockTable">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-manager" class="page-section">
+            <h2><i class="fa-solid fa-user-gear"></i> Bảng Điều Khiển Của Quản Lý Cửa Hàng</h2>
+            <p style="color:var(--text-muted)">Bạn có quyền thêm sản phẩm mới và quản lý các sản phẩm do chính bạn đăng lên. Khi có user mua acc bạn đăng, bạn sẽ nhận được 90% số tiền, hệ thống thu phí 10%.</p>
+            <hr style="border: 1px solid rgba(255,255,255,0.1); margin:15px 0;">
+
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <h3>Đăng Sản Phẩm Mới (Với Tư Cách Quản Lý)</h3>
+                    <form onsubmit="handleManagerCreateProduct(event)" style="margin-top:10px;">
+                        <div class="form-group">
+                            <label>Loại Danh Mục</label>
+                            <select id="mngProdCategory">
+                                <option value="liquan">Liên Quân Mobile</option>
+                                <option value="freefire">Garena Free Fire</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tiêu Đề / Tên Sản Phẩm</label>
+                            <input type="text" id="mngProdTitle" required placeholder="Nhập tiêu đề...">
+                        </div>
+                        <div class="form-group">
+                            <label>Mô Tả Sản Phẩm</label>
+                            <input type="text" id="mngProdDesc" required placeholder="Nhập mô tả...">
+                        </div>
+                        <div class="form-group">
+                            <label>Tài khoản | Mật khẩu bí mật</label>
+                            <input type="text" id="mngProdCredentials" required placeholder="tk|mk">
+                        </div>
+                        <div class="form-group">
+                            <label>Giá bán (VNĐ)</label>
+                            <input type="number" id="mngProdPrice" required placeholder="Giá...">
+                        </div>
+                        <button type="submit" class="btn-submit">Đăng Bán Kiếm Tiền</button>
+                    </form>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Sản Phẩm Của Bạn Đang Đăng Bán</h3>
+                    <div style="overflow-x:auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã</th>
+                                    <th>Tiêu đề</th>
+                                    <th>Giá</th>
+                                    <th>Trạng Thái</th>
+                                </tr>
+                            </thead>
+                            <tbody id="managerStockTable">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- KHỞI TẠO CƠ SỞ DỮ LIỆU ĐẦU TIÊN (LƯU TRỮ VÀO LOCALSTORAGE) ---
+        if(!localStorage.getItem('users')) {
+            const defaultUsers = [
+                { username: 'admin', password: 'admin123', balance: 1000000, role: 'admin', refBy: '' }
+            ];
+            localStorage.setItem('users', JSON.stringify(defaultUsers));
+        }
+        if(!localStorage.getItem('products')) {
+            const defaultProducts = [
+                { id: '1001', category: 'liquan', subType: '9k', title: 'Acc liên quân ngon bổ rẻ 9k', desc: 'Có Nakroth, Triệu Vân, Rank Vàng cực ngon', credentials: 'user_lq9k|pass9k', price: 9000, status: 'available', creator: 'admin' },
+                { id: '1002', category: 'freefire', subType: 'none', title: 'Acc Free Fire Vip Đột Kích Độc Lạ', desc: 'Có MP40 Bích Vàng, Quỷ Dạ Xoa, Rank Kim Cương', credentials: 'ff_vip1|matkhauff', price: 150000, status: 'available', creator: 'admin' },
+                { id: '2001', category: 'hack', subType: 'none', title: 'Bản Mod Hack Map Liên Quân Không Khóa Acc', desc: 'Bản cài đặt định dạng file APK an toàn tuyệt đối', credentials: 'LINK_DOWNLOAD_KEY_HACK_123', price: 50000, status: 'available', creator: 'admin' }
+            ];
+            localStorage.setItem('products', JSON.stringify(defaultProducts));
+        }
+        if(!localStorage.getItem('shortlinks')) {
+            localStorage.setItem('shortlinks', JSON.stringify([]));
+        }
+        if(!localStorage.getItem('userLinksStatus')) {
+            localStorage.setItem('userLinksStatus', JSON.stringify({}));
+        }
+
+        // --- BIẾN TOÀN CỤC CỦA PHIÊN CHẠY ---
+        let currentUser = null;
+        let currentFilter = 'all';
+
+        // --- HÀM TIỆN ÍCH DỮ LIỆU ---
+        function getUsers() { return JSON.parse(localStorage.getItem('users')); }
+        function setUsers(data) { localStorage.setItem('users', JSON.stringify(data)); }
+        function getProducts() { return JSON.parse(localStorage.getItem('products')); }
+        function setProducts(data) { localStorage.setItem('products', JSON.stringify(data)); }
+        function getLinks() { return JSON.parse(localStorage.getItem('shortlinks')); }
+        function setLinks(data) { localStorage.setItem('shortlinks', JSON.stringify(data)); }
+
+        // --- ĐIỀU HƯỚNG GIAO DIỆN ---
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if(sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+                overlay.style.display = 'none';
+            } else {
+                sidebar.classList.add('active');
+                overlay.style.display = 'block';
+            }
+        }
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.sidebar-menu li').forEach(li => li.classList.remove('active'));
+            
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if(targetPage) targetPage.classList.add('active');
+            
+            // Xử lý active class menu side bar
+            event?.currentTarget?.classList?.add('active');
+            
+            // Tải lại dữ liệu tương ứng tùy trang để cập nhật real-time
+            if(pageId === 'home') renderShop();
+            if(pageId === 'admin') { renderAdminUserTable(); renderAdminStock(); }
+            if(pageId === 'manager') renderManagerStock();
+            if(pageId === 'profile') renderProfilePage();
+            if(pageId === 'shortlink') renderShortlinkPage();
+            
+            // Tự đóng thanh menu khi nhấn trên điện thoại
+            const sidebar = document.getElementById('sidebar');
+            if(sidebar.classList.contains('active')) toggleSidebar();
+        }
+
+        function switchAuthTab(tab) {
+            document.getElementById('tabLogin').classList.remove('active');
+            document.getElementById('tabRegister').classList.remove('active');
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'none';
+
+            if(tab === 'login') {
+                document.getElementById('tabLogin').classList.add('active');
+                document.getElementById('loginForm').style.display = 'block';
+            } else {
+                document.getElementById('tabRegister').classList.add('active');
+                document.getElementById('registerForm').style.display = 'block';
+            }
+        }
+
+        function handleCategoryChange() {
+            const cat = document.getElementById('prodCategory').value;
+            const subContainer = document.getElementById('subTypeContainer');
+            if(cat === 'liquan') {
+                subContainer.style.display = 'block';
+            } else {
+                subContainer.style.display = 'none';
+            }
+        }
+
+        // --- HỆ THỐNG XỬ LÝ ĐĂNG NHẬP / ĐĂNG KÝ ---
+        function handleRegister(e) {
+            e.preventDefault();
+            const user = document.getElementById('regUser').value.trim();
+            const pass = document.getElementById('regPass').value.trim();
+            const ref = document.getElementById('regRef').value.trim();
+
+            let users = getUsers();
+            if(users.some(u => u.username === user)) {
+                alert('Tài khoản này đã tồn tại trên hệ thống!');
+                return;
+            }
+
+            if(ref !== '' && !users.some(u => u.username === ref)) {
+                alert('Mã người giới thiệu không tồn tại trên hệ thống!');
+                return;
+            }
+
+            users.push({
+                username: user,
+                password: pass,
+                balance: 0,
+                role: 'user',
+                refBy: ref
+            });
+            setUsers(users);
+            alert('Đăng ký tài khoản thành công! Hãy tiến hành đăng nhập.');
+            switchAuthTab('login');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUser').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
+
+            let users = getUsers();
+            let matchedUser = users.find(u => u.username === user && u.password === pass);
+
+            if(matchedUser) {
+                currentUser = matchedUser;
+                alert(`Chào mừng bạn đăng nhập hệ thống HG SHOP: ${currentUser.username}!`);
+                initAppSession();
+            } else {
+                alert('Sai tài khoản hoặc mật khẩu, vui lòng kiểm tra lại!');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('authPage').style.display = 'block';
+            document.getElementById('menu-admin').style.display = 'none';
+            document.getElementById('menu-manager').style.display = 'none';
+            alert('Đã đăng xuất khỏi hệ thống thành công.');
+        }
+
+        function initAppSession() {
+            // Ẩn form đăng nhập hiện thị app chính
+            document.getElementById('authPage').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+
+            // Cấu hình menu phân quyền rõ rệt
+            if(currentUser.role === 'admin') {
+                document.getElementById('menu-admin').style.display = 'block';
+            } else if(currentUser.role === 'manager') {
+                document.getElementById('menu-manager').style.display = 'block';
+            }
+
+            // Đồng bộ dữ liệu hiển thị trên thanh điều hướng đầu trang
+            updateHeaderNav();
+            document.getElementById('bankContent').innerText = `HG NAPTIEN ${currentUser.username.toUpperCase()}`;
+            document.getElementById('myRefCode').innerText = currentUser.username;
+            
+            switchPage('home');
+        }
+
+        function updateHeaderNav() {
+            // Lấy lại dữ liệu ví mới nhất tự động từ LocalStorage phòng trường hợp đổi số dư
+            let users = getUsers();
+            currentUser = users.find(u => u.username === currentUser.username);
+
+            let navBox = document.getElementById('headerAuthNav');
+            navBox.innerHTML = `
+                <div style="font-size:14px; text-align:right;" class="desktop-only">
+                    <div><b>${currentUser.username}</b></div>
+                    <div style="color:var(--accent-color); font-weight:700;">${currentUser.balance.toLocaleString()}đ</div>
+                </div>
+                <div class="user-profile-btn" onclick="switchPage('profile')">
+                    <i class="fas fa-user"></i>
+                </div>
+            `;
+        }
+
+        // --- KHO SHOPPING RENDER & MUA SẮM ACC ---
+        function filterShop(category, btn) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderShop();
+        }
+
+        function renderShop() {
+            const grid = document.getElementById('shopGrid');
+            const searchKey = document.getElementById('searchShopInput').value.toLowerCase();
+            let products = getProducts();
+            grid.innerHTML = '';
+
+            // Lọc sản phẩm hiển thị: chỉ hiện các sản phẩm trạng thái "available" (Chưa bán)
+            let displayProducts = products.filter(p => p.status === 'available');
+
+            if(currentFilter !== 'all') {
+                displayProducts = displayProducts.filter(p => p.category === currentFilter);
+            }
+
+            if(searchKey !== '') {
+                displayProducts = displayProducts.filter(p => p.id.includes(searchKey) || p.title.toLowerCase().includes(searchKey));
+            }
+
+            if(displayProducts.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted);">Hiện tại không tìm thấy sản phẩm nào trong gian hàng này...</p>`;
+                return;
+            }
+
+            displayProducts.forEach(p => {
+                let badgeText = p.category === 'liquan' ? `Liên Quân [${p.subType}]` : (p.category === 'freefire' ? 'Free Fire' : 'Bản Hack Mod');
+                grid.innerHTML += `
+                    <div class="acc-card">
+                        <span class="acc-tag">${badgeText}</span>
+                        <div class="acc-info">
+                            <div style="color:var(--text-muted); font-size:12px; font-weight:bold;">MÃ SỐ: #${p.id}</div>
+                            <div class="acc-title">${p.title}</div>
+                            <div class="acc-details">${p.desc}</div>
+                            <hr style="border:0.5px solid rgba(255,255,255,0.05); margin-bottom:12px;">
+                            <div class="acc-price">
+                                <span>${p.price.toLocaleString()} đ</span>
+                                <button onclick="buyProduct('${p.id}')" style="background:var(--primary-color); border:none; color:white; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:600; font-size:13px;">MUA NGAY</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function buyProduct(id) {
+            let products = getProducts();
+            let users = getUsers();
+            let p = products.find(prod => prod.id === id);
+            let u = users.find(user => user.username === currentUser.username);
+
+            if(!p) return;
+            if(u.balance < p.price) {
+                alert('Tài khoản của bạn không đủ tiền! Vui lòng nạp thêm tiền vào ví hệ thống.');
+                return;
+            }
+
+            if(confirm(`Xác nhận mua sản phẩm #${p.id} với giá ${p.price.toLocaleString()}đ?`)) {
+                // Trừ tiền người mua
+                u.balance -= p.price;
+                p.status = 'sold';
+                p.buyer = u.username;
+
+                // Xử lý hoa hồng chia tiền cho Quản Lý đăng bán sản phẩm
+                if(p.creator !== 'admin') {
+                    let managerUser = users.find(user => user.username === p.creator);
+                    if(managerUser) {
+                        let commMng = Math.floor(p.price * 0.9); // Quản lý hưởng 90% giá trị
+                        managerUser.balance += commMng;
+                    }
+                }
+
+                setUsers(users);
+                setProducts(products);
+                updateHeaderNav();
+                alert('Mua tài khoản game thành công! Hãy vào mục "Lịch Sử Mua & Profile" để nhận thông tin mật khẩu đăng nhập.');
+                renderShop();
+            }
+        }
+
+        // --- NẠP TIỀN THẺ CÀO API DOITHECAO247.COM ---
+        function handleCardRecharge(e) {
+            e.preventDefault();
+            const type = document.getElementById('cardType').value;
+            const amount = document.getElementById('cardAmount').value;
+            const pin = document.getElementById('cardPin').value.trim();
+            const seri = document.getElementById('cardSeri').value.trim();
+
+            alert('Đang gửi thẻ cào lên hệ thống Doithecao247.com xử lý...');
+
+            // Mô phỏng cấu trúc gửi API tích hợp Doithecao247.com thực tế
+            const payload = {
+                telco: type,
+                code: pin,
+                serial: seri,
+                amount: amount,
+                request_id: Math.floor(Math.random() * 10000000),
+                partner_id: 'API_KEY_CUA_BAN' // Sẽ được thay thế bằng key thực của admin
+            };
+
+            // GIẢ LẬP WEBHOOK XÁC NHẬN THÀNH CÔNG (Sau 2 giây trả kết quả)
+            setTimeout(() => {
+                let users = getUsers();
+                let u = users.find(user => user.username === currentUser.username);
+                let addedMoney = parseInt(amount);
+                
+                u.balance += addedMoney;
+
+                // Xử lý cộng tiền hoa hồng giới thiệu 3% cấp trên nếu có
+                if(u.refBy && u.refBy !== '') {
+                    let refUser = users.find(user => user.username === u.refBy);
+                    if(refUser) {
+                        refUser.balance += Math.floor(addedMoney * 0.03);
+                    }
+                }
+
+                setUsers(users);
+                updateHeaderNav();
+                alert(`Nạp thẻ cào thành công! Hệ thống Doithecao247 duyệt thẻ mệnh giá ${addedMoney.toLocaleString()}đ vào ví.`);
+                document.getElementById('cardPin').value = '';
+                document.getElementById('cardSeri').value = '';
+            }, 2000);
+        }
+
+        // --- VƯỢT LINK KIẾM TIỀN ---
+        function renderShortlinkPage() {
+            const container = document.getElementById('userShortlinkList');
+            let links = getLinks();
+            container.innerHTML = '';
+
+            if(links.length === 0) {
+                container.innerHTML = '<p style="color:var(--text-muted)">Hiện chưa có nhiệm vụ vượt link nào từ ban quản trị.</p>';
+                return;
+            }
+
+            links.forEach((l, index) => {
+                container.innerHTML += `
+                    <div style="background:#11141a; padding:15px; border-radius:8px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <h4>${l.title}</h4>
+                            <p style="color:var(--success-color); font-size:14px;">Thưởng: +${parseInt(l.reward).toLocaleString()} đ</p>
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <a href="${l.url}" target="_blank" style="background:var(--accent-color); color:black; text-decoration:none; padding:8px 12px; font-weight:bold; border-radius:6px; font-size:13px;">1. Bấm Vượt Link</a>
+                            <button onclick="verifyLinkKey('${index}', '${l.key}')" style="background:var(--primary-color); border:none; color:white; padding:8px 12px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:13px;">2. Nhập Key Xác Nhận</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function verifyLinkKey(index, correctKey) {
+            let userKey = prompt('Nhập mã KEY hoàn tất nhiệm vụ bạn nhận được từ trang đích:');
+            if(userKey === null) return;
+
+            if(userKey.trim() === correctKey) {
+                let links = getLinks();
+                let users = getUsers();
+                let targetLink = links[index];
+                let u = users.find(user => user.username === currentUser.username);
+
+                u.balance += parseInt(targetLink.reward);
+                setUsers(users);
+                updateHeaderNav();
+                alert(`Chúc mừng! Bạn đã nhận được +${parseInt(targetLink.reward).toLocaleString()}đ vào tài khoản.`);
+            } else {
+                alert('Mã Key nhập vào không chính xác, vui lòng thử lại!');
+            }
+        }
+
+        // --- TRANG HỒ SƠ & LỊCH SỬ MUA ACC ---
+        function renderProfilePage() {
+            let pBox = document.getElementById('profileDetailBox');
+            pBox.innerHTML = `
+                <p>👤 Tài khoản đăng nhập: <b>${currentUser.username}</b></p>
+                <p>💎 Nhóm quyền hệ thống: <b style="text-transform:uppercase; color:var(--accent-color)">${currentUser.role}</b></p>
+                <p>💰 Ví số dư khả dụng: <b style="color:var(--success-color)">${currentUser.balance.toLocaleString()} VNĐ</b></p>
+                <p>🔗 Được giới thiệu bởi: <b>${currentUser.refBy || 'Không có'}</b></p>
+            `;
+
+            let tableBody = document.getElementById('userHistoryAcc');
+            let products = getProducts();
+            tableBody.innerHTML = '';
+
+            // Lấy ra các tài khoản game mà user hiện tại đã mua
+            let myAccs = products.filter(p => p.status === 'sold' && p.buyer === currentUser.username);
+
+            if(myAccs.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted)">Bạn chưa mua bất kì sản phẩm acc game nào.</td></tr>`;
+                return;
+            }
+
+            myAccs.forEach(p => {
+                tableBody.innerHTML += `
+                    <tr>
+                        <td><b>#${p.id}</b></td>
+                        <td><span class="badge badge-user">${p.category.toUpperCase()}</span></td>
+                        <td><span style="background: #11141a; padding: 4px 8px; border-radius:4px; color:var(--success-color); font-family:monospace; font-size:14px;">${p.credentials}</span></td>
+                        <td><b style="color:var(--accent-color)">${p.price.toLocaleString()}đ</b></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // --- TOÀN BỘ CHỨC NĂNG BẢNG ĐIỀU KHIỂN ADMIN ---
+        function renderAdminUserTable() {
+            const tbody = document.getElementById('adminUserTable');
+            let users = getUsers();
+            tbody.innerHTML = '';
+
+            users.forEach(u => {
+                let roleBadge = `<span class="badge badge-${u.role}">${u.role}</span>`;
+                let actionButtons = '';
+
+                if(u.username !== 'admin') {
+                    // Quyền Admin chỉnh sửa tài khoản người dùng khác
+                    actionButtons = `
+                        <button onclick="adminAdjustBalance('${u.username}')" style="background:var(--accent-color); border:none; padding:4px 8px; border-radius:4px; font-weight:600; cursor:pointer;">Sửa Tiền</button>
+                        ${u.role === 'user' ? `<button onclick="changeRole('${u.username}', 'manager')" style="background:#3498db; border:none; color:white; padding:4px 8px; border-radius:4px; margin-left:4px; cursor:pointer;">Lên Quản Lý</button>` : ''}
+                        ${u.role === 'manager' ? `<button onclick="changeRole('${u.username}', 'user')" style="background:#e67e22; border:none; color:white; padding:4px 8px; border-radius:4px; margin-left:4px; cursor:pointer;">Hạ Quyền User</button>` : ''}
+                    `;
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><b>${u.username}</b></td>
+                        <td style="color:var(--success-color); font-weight:600;">${u.balance.toLocaleString()}đ</td>
+                        <td>${roleBadge}</td>
+                        <td>${actionButtons}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function adminAdjustBalance(username) {
+            let moneyStr = prompt(`Nhập số tiền muốn thay đổi cho tài khoản [ ${username} ]\n(Ví dụ nhập 50000 để cộng tiền, nhập -20000 để trừ bớt tiền thủ công):`);
+            if(moneyStr === null || moneyStr === '') return;
+            let moneyNum = parseInt(moneyStr);
+            if(isNaN(moneyNum)) { alert('Vui lòng nhập định dạng số hợp lệ!'); return; }
+
+            let users = getUsers();
+            let u = users.find(user => user.username === username);
+            u.balance += moneyNum;
+            if(u.balance < 0) u.balance = 0;
+
+            setUsers(users);
+            alert('Cập nhật số dư thủ công thành công!');
+            renderAdminUserTable();
+            updateHeaderNav();
+        }
+
+        function changeRole(username, targetRole) {
+            let users = getUsers();
+            let u = users.find(user => user.username === username);
+            u.role = targetRole;
+            setUsers(users);
+            alert(`Thay đổi quyền thành công cho tài khoản ${username} thành ${targetRole}`);
+            renderAdminUserTable();
+        }
+
+        function handleCreateProduct(e) {
+            e.preventDefault();
+            const cat = document.getElementById('prodCategory').value;
+            const subType = cat === 'liquan' ? document.getElementById('prodSubType').value : 'none';
+            const title = document.getElementById('prodTitle').value.trim();
+            const desc = document.getElementById('prodDesc').value.trim();
+            const credentials = document.getElementById('prodCredentials').value.trim();
+            const price = parseInt(document.getElementById('prodPrice').value);
+
+            let products = getProducts();
+            let newId = Math.floor(1000 + Math.random() * 9000).toString();
+
+            products.push({
+                id: newId,
+                category: cat,
+                subType: subType,
+                title: title,
+                desc: desc,
+                credentials: credentials,
+                price: price,
+                status: 'available',
+                creator: 'admin'
+            });
+
+            setProducts(products);
+            alert('Đăng sản phẩm mới lên shop thành công!');
+            document.getElementById('prodTitle').value = '';
+            document.getElementById('prodDesc').value = '';
+            document.getElementById('prodCredentials').value = '';
+            document.getElementById('prodPrice').value = '';
+            renderAdminStock();
+            renderShop();
+        }
+
+        function handleCreateLink(e) {
+            e.preventDefault();
+            const title = document.getElementById('linkTitle').value;
+            const url = document.getElementById('linkUrl').value;
+            const key = document.getElementById('linkKey').value;
+            const reward = document.getElementById('linkReward').value;
+
+            let links = getLinks();
+            links.push({ title, url, key, reward });
+            setLinks(links);
+
+            alert('Đã thêm cấu hình link vượt kiếm tiền thành công cho User.');
+            document.getElementById('linkTitle').value = '';
+            document.getElementById('linkUrl').value = '';
+            document.getElementById('linkKey').value = '';
+            document.getElementById('linkReward').value = '';
+        }
+
+        function renderAdminStock() {
+            const tbody = document.getElementById('adminStockTable');
+            const searchKey = document.getElementById('searchAdminStock').value.toLowerCase();
+            let products = getProducts();
+            tbody.innerHTML = '';
+
+            let displayProds = products;
+            if(searchKey !== '') {
+                displayProds = products.filter(p => p.id.includes(searchKey) || p.title.toLowerCase().includes(searchKey) || (p.buyer && p.buyer.toLowerCase().includes(searchKey)));
+            }
+
+            displayProds.forEach(p => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>#${p.id}</td>
+                        <td>${p.category}</td>
+                        <td>${p.title}</td>
+                        <td><small style="color:var(--accent-color)">${p.credentials}</small></td>
+                        <td><b>${p.creator}</b></td>
+                        <td><span class="badge" style="background:${p.status === 'available' ? 'var(--success-color)' : '#7f8c8d'}">${p.status === 'available' ? 'Chưa Bán' : 'Đã Bán ('+p.buyer+')'}</span></td>
+                        <td><button onclick="adminDeleteProduct('${p.id}')" style="background:var(--primary-color); border:none; color:white; padding:4px 8px; border-radius:4px; cursor:pointer;"><i class="fas fa-trash"></i> Xóa</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        function adminDeleteProduct(id) {
+            if(confirm(`Bạn có chắc muốn xóa vĩnh viễn sản phẩm #${id} không?`)) {
+                let products = getProducts();
+                products = products.filter(p => p.id !== id);
+                setProducts(products);
+                alert('Đã xóa sản phẩm thành công.');
+                renderAdminStock();
+                renderShop();
+            }
+        }
+
+        // --- BẢNG ĐIỀU KHIỂN CỦA QUẢN LÝ ---
+        function handleManagerCreateProduct(e) {
+            e.preventDefault();
+            const cat = document.getElementById('mngProdCategory').value;
+            const title = document.getElementById('mngProdTitle').value.trim();
+            const desc = document.getElementById('mngProdDesc').value.trim();
+            const credentials = document.getElementById('mngProdCredentials').value.trim();
+            const price = parseInt(document.getElementById('mngProdPrice').value);
+
+            let products = getProducts();
+            let newId = Math.floor(1000 + Math.random() * 9000).toString();
+
+            products.push({
+                id: newId,
+                category: cat,
+                subType: 'none', // Quản lý chỉ đăng bán acc thường
+                title: title,
+                desc: desc,
+                credentials: credentials,
+                price: price,
+                status: 'available',
+                creator: currentUser.username
+            });
+
+            setProducts(products);
+            alert('Quản lý đăng tải mặt hàng thành công! Đang chờ User mua kiếm hoa hồng.');
+            document.getElementById('mngProdTitle').value = '';
+            document.getElementById('mngProdDesc').value = '';
+            document.getElementById('mngProdCredentials').value = '';
+            document.getElementById('mngProdPrice').value = '';
+            renderManagerStock();
+            renderShop();
+        }
+
+        function renderManagerStock() {
+            const tbody = document.getElementById('managerStockTable');
+            let products = getProducts();
+            tbody.innerHTML = '';
+
+            // Chỉ hiển thị những sản phẩm do tài khoản quản lý này tự đăng bán lên hệ thống
+            let myProds = products.filter(p => p.creator === currentUser.username);
+
+            if(myProds.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted)">Bạn chưa đăng bán bất kì tài khoản nào.</td></tr>`;
+                return;
+            }
+
+            myProds.forEach(p => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>#${p.id}</td>
+                        <td>${p.title}</td>
+                        <td>${p.price.toLocaleString()}đ</td>
+                        <td><span class="badge" style="background:${p.status === 'available' ? 'var(--success-color)' : '#7f8c8d'}">${p.status === 'available' ? 'Đang bán' : 'Đã bán'}</span></td>
+                    </tr>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
